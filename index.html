@@ -1,1 +1,55 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calcio Analyst Pro</title>
+<style>
+body{font-family:Arial;background:#101827;color:white;margin:0;padding:20px}
+h1{color:#39d98a;text-align:center}
+.card{background:#1d2b40;padding:18px;border-radius:12px;margin:15px 0}
+input,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:0;box-sizing:border-box;font-size:16px}
+button{background:#39d98a;color:#102018;font-weight:bold}
+.result{color:#39d98a;font-size:18px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>⚽ CALCIO ANALYST PRO</h1>
+<p style="text-align:center">Analisi statistica delle partite</p>
+
+<div class="card">
+<h3>Confronta due squadre</h3>
+<input id="squadra1" placeholder="Prima squadra">
+<input id="squadra2" placeholder="Seconda squadra">
+<input id="gol1" type="number" step="0.1" placeholder="Media gol fatti prima squadra">
+<input id="subiti1" type="number" step="0.1" placeholder="Media gol subiti prima squadra">
+<input id="gol2" type="number" step="0.1" placeholder="Media gol fatti seconda squadra">
+<input id="subiti2" type="number" step="0.1" placeholder="Media gol subiti seconda squadra">
+<button onclick="analizza()">ANALIZZA PARTITA</button>
+<div id="risultato" class="result"></div>
+</div>
+
+<script>
+function analizza(){
+let a=document.getElementById("squadra1").value.trim();
+let b=document.getElementById("squadra2").value.trim();
+let g1=Number(document.getElementById("gol1").value);
+let s1=Number(document.getElementById("subiti1").value);
+let g2=Number(document.getElementById("gol2").value);
+let s2=Number(document.getElementById("subiti2").value);
+if(!a||!b||!document.getElementById("gol1").value||!document.getElementById("subiti1").value||!document.getElementById("gol2").value||!document.getElementById("subiti2").value){
+document.getElementById("risultato").innerText="Inserisci tutti i dati.";
+return;
+}
+let attaccoA=(g1+s2)/2;
+let attaccoB=(g2+s1)/2;
+let totale=attaccoA+attaccoB;
+let esito=attaccoA>attaccoB?"Vantaggio statistico: "+a:attaccoB>attaccoA?"Vantaggio statistico: "+b:"Equilibrio statistico";
+let over=totale>=2.5?"Over 2.5 più interessante":"Under 2.5 più interessante";
+document.getElementById("risultato").innerHTML=
+esito+"<br>"+over+"<br>Gol attesi stimati: "+totale.toFixed(2)+"<br><small>Stima indicativa, non garantisce il risultato.</small>";
+}
+</script>
+</body>
+</html>
